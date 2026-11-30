@@ -7,6 +7,7 @@ layout: minimal
 <article class="paper">
   <h1 class="paper-title">{{ paper.title }}</h1>
   <div class="authors">{{ paper.authors_full | replace: "Marius Kästingschäfer", "<b>Marius Kästingschäfer</b>" }}</div>
+  {% if paper.author_note %}<div class="note">{{ paper.author_note }}</div>{% endif %}
   <div class="venue">{{ paper.venue }}</div>
   {% if paper.links %}<div class="pub-links">{% for l in paper.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
 

@@ -2,10 +2,11 @@
 key: sshelf
 order: 4
 title: 'sshelf: Single-shot Hierarchical Extrapolation of Latent Features for 3D Reconstruction from Sparse Views'
-authors: E. Najafli, Marius Kästingschäfer, S. Bernhard, T. Brox, A. Geiger
-venue: GCPR 2025
+authors: E. Najafli*, Marius Kästingschäfer*, S. Bernhard, T. Brox, A. Geiger
+author_note: '* joint first authors'
+venue: GCPR 2025 (Oral)
 detail: /sshelf/
-authors_full: Eyvaz Najafli, Marius Kästingschäfer, Sebastian Bernhard, Thomas Brox, Andreas Geiger
+authors_full: Eyvaz Najafli*, Marius Kästingschäfer*, Sebastian Bernhard, Thomas Brox, Andreas Geiger
 image: /assets/pubs/sshelf.png
 links:
 - label: paper

@@ -4,7 +4,7 @@ order: 2
 title: '6Img-to-3D: Few-Image Large-Scale Outdoor Novel View Synthesis'
 authors: T. Gieruc*, Marius Kästingschäfer*, S. Bernhard, M. Salzmann
 author_note: '* joint first authors'
-venue: IEEE IV 2025
+venue: IEEE IV 2025 (Oral, Best Student Paper)
 project: /6imgto3d/
 image: /assets/pubs/img-to-3d.gif
 links:

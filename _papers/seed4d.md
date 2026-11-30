@@ -2,8 +2,8 @@
 key: seed4d
 order: 3
 title: 'SEED4D: A Synthetic Ego-Exo Dynamic 4D Data Generator, Driving Dataset and Benchmark'
-authors: Marius Kästingschäfer, T. Gieruc, S. Bernhard, D. Campbell, E. Insafutdinov, et al.
-venue: IEEE/CVF WACV 2025
+authors: Marius Kästingschäfer, T. Gieruc, S. Bernhard, D. Campbell, E. Insafutdinov, E. Najafli, T. Brox
+venue: IEEE/CVF WACV 2025 (Poster)
 project: /seed4d/
 image: /assets/pubs/seed4d.gif
 links:
