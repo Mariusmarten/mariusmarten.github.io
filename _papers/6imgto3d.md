@@ -2,7 +2,7 @@
 key: 6imgto3d
 order: 2
 title: '6Img-to-3D: Few-Image Large-Scale Outdoor Novel View Synthesis'
-authors: T. Gieruc*, Marius Kästingschäfer*, S. Bernhard, M. Salzmann
+authors: T. Gieruc*, M. Kästingschäfer*, S. Bernhard, M. Salzmann
 author_note: '* joint first authors'
 venue: IEEE IV 2025 (Oral, Best Student Paper)
 project: /6imgto3d/

@@ -25,7 +25,7 @@ layout: minimal
   <div class="thumb">{% if p.image %}<a href="{% if p.project %}{{ p.project }}{% else %}{{ p.detail }}{% endif %}"><img src="{{ p.image }}" alt="" loading="lazy"></a>{% endif %}</div>
   <div class="info">
     <div class="title"><a href="{% if p.project %}{{ p.project }}{% else %}{{ p.detail }}{% endif %}">{{ p.title }}</a></div>
-    <div class="authors">{{ p.authors | replace: "Marius Kästingschäfer", "<b>Marius Kästingschäfer</b>" }}</div>
+    <div class="authors">{{ p.authors | replace: "M. Kästingschäfer", "<b>M. Kästingschäfer</b>" }}</div>
     {% if p.author_note %}<div class="note">{{ p.author_note }}</div>{% endif %}
     <div class="venue">{{ p.venue }}</div>
     {% if p.links %}<div class="pub-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
