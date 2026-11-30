@@ -8,7 +8,7 @@ Gemfile
 Gemfile.lock
 node_modules
 package.json
-*.mp4
+/assets/pubs/*.mp4
 
 # keep the GeoScope source buildable
 !geoscope/_src/package.json
