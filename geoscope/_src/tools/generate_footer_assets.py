@@ -37,7 +37,6 @@ write_svg(PUBLIC / "nuplan.svg", wordmark("nuPlan"))
 write_svg(PUBLIC / "waymo.svg", wordmark("Waymo"))
 write_svg(PUBLIC / "droidw.svg", wordmark("DROID-W", size_ratio=0.42))
 write_svg(PUBLIC / "orbis.svg", wordmark("Orbis"))
-write_svg(PUBLIC / "iclr.svg", wordmark("ICLR 2025", w=130, h=32, size_ratio=0.32))
 
 # Paper link icons (footer social row)
 write_svg(PUBLIC / "arxiv.svg", letter_icon("ar", fs=10))

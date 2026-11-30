@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 export function Section9() {
-  const copyWords = "\u00A9 GeoScope Project, ICLR 2025. All rights reserved".split(" ");
+  const copyWords = "\u00A9 GeoScope Project. All rights reserved".split(" ");
   const socialIcons = [
     { src: "./arxiv.svg", alt: "arXiv", label: "arXiv" },
     { src: "./github.svg", alt: "GitHub", label: "GitHub" },
@@ -28,14 +28,13 @@ export function Section9() {
               { src: "./waymo.svg", alt: "Waymo" },
               { src: "./droidw.svg", alt: "DroidW" },
               { src: "./orbis.svg", alt: "Orbis" },
-              { src: "./iclr.svg", alt: "ICLR" },
             ].map((logo, i) => (
               <motion.img
                 key={logo.alt}
                 src={logo.src}
                 alt={logo.alt}
-                // Grayscale rendering, NO color inversion, ICLR logo is slightly larger for visual balance
-                className={`object-contain shrink min-w-[50px] max-w-[140px] grayscale ${logo.alt === "ICLR" ? "h-[23px] lg:h-[28px]" : "h-5 lg:h-6"}`}
+                // Grayscale rendering, NO color inversion
+                className={`object-contain shrink min-w-[50px] max-w-[140px] grayscale h-5 lg:h-6`}
                 style={{ filter: "grayscale(100%)" }} // Ensure grayscale, NEVER apply invert filter
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}

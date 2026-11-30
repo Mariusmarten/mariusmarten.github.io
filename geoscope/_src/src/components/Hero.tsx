@@ -32,11 +32,6 @@ export function Hero() {
           </div>
 
           <nav className="flex items-center gap-[60px] text-xs font-semibold uppercase">
-            <motion.a href="#"
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}>
-              ICLR 2025
-            </motion.a>
           </nav>
 
           <div className="flex items-center gap-[50px]">
@@ -78,7 +73,6 @@ export function Hero() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="lg:hidden flex flex-col gap-5 px-5 pb-6 text-sm font-semibold uppercase">
-              <a href="#">ICLR 2025</a>
               <a href="#" className="flex items-center gap-2 normal-case text-base font-medium">GitHub <img src={arrowRightUrl} alt="" /></a>
               <a href="#" className="bg-white px-5 py-3 text-base font-normal normal-case text-zinc-800 w-fit">Read Paper</a>
             </motion.div>
