@@ -2,11 +2,12 @@
 layout: minimal
 ---
 <section class="intro">
-  <img src="/images/me.jpg" alt="Portrait of {{ site.name }}">
+  <img src="/assets/me.jpg" alt="Portrait of {{ site.name }}">
   <div>
     <h1>{{ site.name }}</h1>
     <p class="tagline">{{ site.description }}</p>
     <p>I am a PhD Student in the Computer Vision Group, advised by Thomas Brox at the University of Freiburg. Previously I was a Research Scientist at Aumovio SE and Continental. My research aims at making video world models more spatially and temporally consistent and feedforward 3D reconstruction.</p>
+    <p>You can contact me via <a href="https://www.linkedin.com/in/marius-kaestingschaefer/">LinkedIn</a>.</p>
     <p class="links">
       <a href="https://scholar.google.com/citations?user=UlHJrP0AAAAJ&hl=en">Google Scholar</a>
       <a href="https://github.com/Mariusmarten">GitHub</a>
@@ -21,10 +22,11 @@ layout: minimal
 {% assign papers = site.papers | sort: "order" %}
 {% for p in papers %}
 <div class="pub">
-  <div class="thumb">{% if p.image %}<a href="{{ p.url }}"><img src="{{ p.image }}" alt="" loading="lazy"></a>{% endif %}</div>
+  <div class="thumb">{% if p.image %}<a href="{% if p.project %}{{ p.project }}{% else %}{{ p.detail }}{% endif %}"><img src="{{ p.image }}" alt="" loading="lazy"></a>{% endif %}</div>
   <div class="info">
-    <div class="title"><a href="{{ p.url }}">{{ p.title }}</a></div>
+    <div class="title"><a href="{% if p.project %}{{ p.project }}{% else %}{{ p.detail }}{% endif %}">{{ p.title }}</a></div>
     <div class="authors">{{ p.authors | replace: "Marius Kästingschäfer", "<b>Marius Kästingschäfer</b>" }}</div>
+    {% if p.author_note %}<div class="note">{{ p.author_note }}</div>{% endif %}
     <div class="venue">{{ p.venue }}</div>
     {% if p.links %}<div class="pub-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
   </div>

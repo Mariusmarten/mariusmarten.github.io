@@ -5,8 +5,7 @@ baseurl: ""
 
 collections:
   papers:
-    output: true
-    permalink: /:name/
+    output: false   # data only; sshelf.md renders the one paper page we keep
 
 # Only these are published; everything else is ignored.
 exclude:
