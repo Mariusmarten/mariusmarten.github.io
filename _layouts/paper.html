@@ -1,0 +1,31 @@
+---
+layout: minimal
+---
+<p class="back"><a href="/">&larr; {{ site.name }}</a></p>
+
+<article class="paper">
+  <h1 class="paper-title">{{ page.title }}</h1>
+  <div class="authors">{{ page.authors_full | replace: "Marius Kästingschäfer", "<b>Marius Kästingschäfer</b>" }}</div>
+  <div class="venue">{{ page.venue }}</div>
+  {% if page.links %}<div class="pub-links">{% for l in page.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
+
+  {% if page.image %}<img class="paper-figure" src="{{ page.image }}" alt="">{% endif %}
+
+  {% if page.abstract %}
+  <h2>Abstract</h2>
+  <p>{{ page.abstract }}</p>
+  {% endif %}
+
+  {% if page.bibtex %}
+  <h2>BibTeX</h2>
+  <pre class="bibtex" id="bibtex">{{ page.bibtex | escape }}</pre>
+  <button type="button" id="copy-bibtex">Copy</button>
+  <script>
+    document.getElementById("copy-bibtex").addEventListener("click", function () {
+      var btn = this, text = document.getElementById("bibtex").textContent;
+      function ok() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(ok, function () {}); }
+    });
+  </script>
+  {% endif %}
+</article>

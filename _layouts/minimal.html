@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.name }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" type="image/png" href="/assets/iconsmall2.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,400i,700">
+  <script>
+    var t = "light"; try { t = localStorage.getItem("site-mode") || "light"; } catch (e) {} document.documentElement.setAttribute("data-mode", t);
+  </script>
+  <style>
+    :root, :root[data-mode="light"] { color-scheme: light; --fg:#222; --muted:#666; --link:#0b5fad; --bg:#fff; --rule:#e6e6e6; }
+    :root[data-mode="dark"] { --fg:#e6e6e6; --muted:#9a9a9a; --link:#6cb2f0; --bg:#16181b; --rule:#2a2d31; color-scheme: dark; }
+    #mode-toggle { position:fixed; top:14px; right:max(16px, env(safe-area-inset-right, 0px)); width:38px; height:38px; border:1px solid var(--rule); border-radius:50%; background:var(--bg); color:var(--fg); font-size:18px; line-height:1; cursor:pointer; }
+    #mode-toggle:hover { border-color:var(--muted); }
+    #mode-toggle:focus-visible { outline:2px solid var(--link); outline-offset:2px; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 Roboto, Helvetica, Arial, sans-serif; }
+    main { max-width:760px; margin:0 auto; padding-block:56px 40px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+    a { color:var(--link); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .intro { display:flex; gap:28px; align-items:flex-start; }
+    .intro img { width:150px; height:150px; border-radius:50%; object-fit:cover; object-position:45% 40%; flex:none; }
+    h1 { font-size:2rem; margin:0 0 4px; line-height:1.2; }
+    .tagline { color:var(--muted); margin:0 0 14px; }
+    .intro p { margin:0 0 12px; }
+    .links a + a::before { content:"|"; color:var(--muted); margin:0 10px; }
+    h2 { font-size:1.35rem; margin:44px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+    .pub { display:grid; grid-template-columns:260px minmax(0,1fr); gap:20px; margin:24px 0; align-items:start; }
+    .thumb { aspect-ratio:13 / 7; }
+    .thumb a { display:block; height:100%; }
+    .thumb img { display:block; width:100%; height:100%; object-fit:fill; border-radius:4px; }
+    .pub .title { font-weight:700; }
+    .pub .authors { color:var(--fg); }
+    .pub .authors b { font-weight:700; }
+    .pub .venue { color:var(--muted); font-style:italic; }
+    .pub-links { margin-top:2px; font-size:.9rem; }
+    .pub-links a { margin-right:14px; }
+    .more { margin:12px 0 0; color:var(--muted); }
+    .pub .title a { color:inherit; }
+    .pub .title a:hover { color:var(--link); }
+    .back { margin:0 0 28px; }
+    .paper-title { font-size:1.6rem; line-height:1.3; margin:0 0 10px; }
+    .paper-figure { display:block; max-width:100%; height:auto; margin:24px 0 0; background:#fff; border-radius:4px; }
+    .bibtex { overflow-x:auto; padding:14px 16px; background:var(--rule); border-radius:4px; font:13px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space:pre; margin:0 0 10px; }
+    #copy-bibtex { font:inherit; font-size:.9rem; color:var(--fg); background:var(--bg); border:1px solid var(--rule); border-radius:4px; padding:4px 12px; cursor:pointer; }
+    footer { margin-top:56px; color:var(--muted); font-size:.85rem; }
+    @media (max-width:560px) { .pub { grid-template-columns:1fr; gap:10px; } .thumb:empty { display:none; } .intro { flex-direction:column; align-items:center; text-align:center; } }
+  </style>
+</head>
+<body>
+<button id="mode-toggle" type="button" aria-label="Switch between light and dark theme">&#9790;</button>
+<main>
+  {{ content }}
+  <footer>© {{ site.time | date: "%Y" }} {{ site.name }}</footer>
+</main>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("mode-toggle");
+    function sync() { btn.innerHTML = root.getAttribute("data-mode") === "dark" ? "&#9728;" : "&#9790;"; }
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
+      root.setAttribute("data-mode", next);
+      try { localStorage.setItem("site-mode", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>

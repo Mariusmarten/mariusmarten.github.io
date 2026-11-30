@@ -1,21 +1,32 @@
 ---
-layout: default
+layout: minimal
 ---
+<section class="intro">
+  <img src="/images/me.jpg" alt="Portrait of {{ site.name }}">
+  <div>
+    <h1>{{ site.name }}</h1>
+    <p class="tagline">{{ site.description }}</p>
+    <p>I am a PhD Student in the Computer Vision Group, advised by Thomas Brox at the University of Freiburg. Previously I was a Research Scientist at Aumovio SE and Continental. My research aims at making video world models more spatially and temporally consistent and feedforward 3D reconstruction.</p>
+    <p class="links">
+      <a href="https://scholar.google.com/citations?user=UlHJrP0AAAAJ&hl=en">Google Scholar</a>
+      <a href="https://github.com/Mariusmarten">GitHub</a>
+      <a href="https://www.linkedin.com/in/marius-kaestingschaefer/">LinkedIn</a>
+      <a href="https://twitter.com/marten_marius">X</a>
+    </p>
+  </div>
+</section>
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
-
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
-
-      <div class="entry">
-
-        {{ post.excerpt }}
-                 {% assign image = post.images[0] %}
-      {% include image.html image=image %}
-      </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
+<h2>Highlighted Work</h2>
+<p class="more">See <a href="https://scholar.google.com/citations?user=UlHJrP0AAAAJ&hl=en">Google Scholar</a> for more publications.</p>
+{% assign papers = site.papers | sort: "order" %}
+{% for p in papers %}
+<div class="pub">
+  <div class="thumb">{% if p.image %}<a href="{{ p.url }}"><img src="{{ p.image }}" alt="" loading="lazy"></a>{% endif %}</div>
+  <div class="info">
+    <div class="title"><a href="{{ p.url }}">{{ p.title }}</a></div>
+    <div class="authors">{{ p.authors | replace: "Marius Kästingschäfer", "<b>Marius Kästingschäfer</b>" }}</div>
+    <div class="venue">{{ p.venue }}</div>
+    {% if p.links %}<div class="pub-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
+  </div>
 </div>
+{% endfor %}
